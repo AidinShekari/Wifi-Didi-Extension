@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "WiFi Didi AutoFill",
+  "version": "1.1",
+  "description": "Auto-fill and submit the login form on wifi.didi.ir with saved credentials.",
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["*://wifi.didi.ir/*"],
+  "action": {
+    "default_title": "WiFi Didi AutoFill",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://wifi.didi.ir/*"],
+      "js": ["content_script.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
